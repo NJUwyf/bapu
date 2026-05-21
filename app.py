@@ -23,6 +23,23 @@ from model import BasicPitch
 
 st.set_page_config(page_title="音频转MIDI", layout="wide")
 
+page_options = ["音频转MIDI", "模型细节"]
+if "page" in st.query_params:
+    try:
+        default_idx = page_options.index(st.query_params["page"])
+    except ValueError:
+        default_idx = 0
+else:
+    default_idx = 0
+selected_page = st.sidebar.radio(
+    "选择页面",
+    page_options,
+    index=default_idx,
+    label_visibility="collapsed"
+)
+if selected_page != st.query_params.get("page"):
+    st.query_params["page"] = selected_page
+
 
 st.markdown("""
 <style>
@@ -137,17 +154,9 @@ def load_model(ckpt_path: str):
     return model, device
 
 
-st.sidebar.title("导航")
-page = st.sidebar.radio(
-    "选择页面",
-    ["音频转MIDI", "模型细节"],
-    label_visibility="collapsed"
-)
-
-
-if page == "音频转MIDI":
+if selected_page == "音频转MIDI":
     st.title("音频转midi v0")
-    st.markdown("类似Spotify实验室的Basic-pitch模型，更改网络结构后重新训练，并做了一些其他的调整（详见“模型细节”，暂时还没写）")
+    st.markdown("类似Spotify实验室的Basic-pitch模型，更改网络结构后重新训练，并做了一些其他的调整（详见[“模型细节”](?page=模型细节)）")
     st.markdown("上传音频文件（MP3、WAV、FLAC），将其转换为MIDI文件。最长支持10分钟。")
     st.markdown("#### 若您觉得出来的文件声音过于嘈杂，可尝试调大这两个参数。一般情况下0.6和0.3是最佳值")
     # 两个调节参数放在主页面，并排显示
@@ -307,6 +316,7 @@ MIDI 文件不包含音频，只记录音符、节奏等演奏数据，体积小
             st.audio(uploaded_file, format="audio/wav")
 
 
-elif page == "模型细节":
-    st.title("模型细节与训练过程")
-    st.markdown("有空了再写")
+elif selected_page == "模型细节":
+    with open('detail.md', 'r', encoding='utf-8') as f:
+        content = f.read()
+        st.markdown(content,unsafe_allow_html=True)
