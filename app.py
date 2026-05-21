@@ -147,7 +147,7 @@ page = st.sidebar.radio(
 
 if page == "音频转MIDI":
     st.title("音频转midi v0")
-    st.markdown("类似Spotify实验室的Basic-pitch模型，更改网络结构后重新训练，并做了一些其他的调整（详见“模型细节，暂时还没写”）")
+    st.markdown("类似Spotify实验室的Basic-pitch模型，更改网络结构后重新训练，并做了一些其他的调整（详见“模型细节”，暂时还没写）")
     st.markdown("上传音频文件（MP3、WAV、FLAC），将其转换为MIDI文件。最长支持10分钟。")
     st.markdown("#### 若您觉得出来的文件声音过于嘈杂，可尝试调大这两个参数。一般情况下0.6和0.3是最佳值")
     # 两个调节参数放在主页面，并排显示
